@@ -1,0 +1,67 @@
+{
+  "dataset": "obbba-tax-data-2026-2027",
+  "version": "1.0.0",
+  "verified": "2026-12-01",
+  "law": "One Big Beautiful Bill Act, Public Law 119-21 (enacted July 4, 2025)",
+  "filing_statuses": ["single", "mfj", "hoh", "mfs"],
+  "sources": {
+    "tax_year_2026_official": "IRS Rev. Proc. 2025-32 / IR-2025-103 (Oct 9, 2025). https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+    "tax_year_2027_projected": "Wolters Kluwer projection (Sept 2026 CPI, ~3.2% adjustment), corroborated by Bloomberg Tax and Thomson Reuters Checkpoint. IRS Rev. Proc. expected late 2026. https://wolterskluwer.com/en/expert-insights/projected-2027-federal-tax-brackets",
+    "statutory_amounts": "P.L. 119-21 text; 26 U.S.C. §164(b)(7) (SALT ratchet), Schedule 1-A phase-down rules; IRS Notice 2025-69 (overtime/tips premium reporting)."
+  },
+  "brackets": {
+    "2026": {
+      "single": [[0, 12400, 0.10], [12400, 50400, 0.12], [50400, 105700, 0.22], [105700, 201775, 0.24], [201775, 256225, 0.32], [256225, 640600, 0.35], [640600, null, 0.37]],
+      "mfj": [[0, 24800, 0.10], [24800, 100800, 0.12], [100800, 211400, 0.22], [211400, 403550, 0.24], [403550, 512450, 0.32], [512450, 768700, 0.35], [768700, null, 0.37]],
+      "hoh": [[0, 17700, 0.10], [17700, 67450, 0.12], [67450, 105700, 0.22], [105700, 201750, 0.24], [201750, 256200, 0.32], [256200, 640600, 0.35], [640600, null, 0.37]],
+      "mfs": [[0, 12400, 0.10], [12400, 50400, 0.12], [50400, 105700, 0.22], [105700, 201775, 0.24], [201775, 256225, 0.32], [256225, 384350, 0.35], [384350, null, 0.37]]
+    },
+    "2027": {
+      "single": [[0, 12800, 0.10], [12800, 52025, 0.12], [52025, 109125, 0.22], [109125, 208325, 0.24], [208325, 264550, 0.32], [264550, 661375, 0.35], [661375, null, 0.37]],
+      "mfj": [[0, 25600, 0.10], [25600, 104050, 0.12], [104050, 218250, 0.22], [218250, 416650, 0.24], [416650, 529100, 0.32], [529100, 793650, 0.35], [793650, null, 0.37]],
+      "hoh": [[0, 18250, 0.10], [18250, 69650, 0.12], [69650, 109100, 0.22], [109100, 208300, 0.24], [208300, 264550, 0.32], [264550, 661350, 0.35], [661350, null, 0.37]],
+      "mfs": [[0, 12800, 0.10], [12800, 52025, 0.12], [52025, 109125, 0.22], [109125, 208325, 0.24], [208325, 264550, 0.32], [264550, 396825, 0.35], [396825, null, 0.37]]
+    },
+    "note": "Rows are [floor, ceiling, marginal_rate]; null ceiling = no upper bound (top bracket). 2026 = official IRS; 2027 = projection (see sources)."
+  },
+  "standard_deduction": {
+    "2026": {"single": 16100, "mfj": 32200, "hoh": 24150, "mfs": 16100},
+    "2027": {"single": 16600, "mfj": 33200, "hoh": 24950, "mfs": 16600}
+  },
+  "salt_cap": {
+    "statutory_ratchet": {"2025": 40000, "2026": 40400, "2027": 40804, "note": "+1%/yr 2027-2029; reverts to $10,000 in 2030. MFS: half. 26 U.S.C. §164(b)(7) - law, not projection."},
+    "phase_down": {
+      "rule": "Cap reduced by 30% of MAGI over threshold, floored at $10,000.",
+      "threshold": {"2025": 500000, "2026": 505000},
+      "mfs_threshold": "half of the single/MFJ threshold"
+    }
+  },
+  "obbba_new_deductions": {
+    "effective_window": "2025-2028 inclusive (expires end of 2028), NOT inflation-indexed",
+    "overtime_premium": {
+      "cap": {"single": 12500, "mfj": 25000, "hoh": 12500, "mfs": 12500},
+      "phase_down_start": {"single": 150000, "mfj": 300000, "hoh": 150000, "mfs": 150000},
+      "phase_down_rule": "$100 reduction per $1,000 MAGI over threshold (Schedule 1-A)",
+      "eligible_base": "Only the FLSA-required premium (typically the half-time portion of time-and-a-half); non-exempt W-2 employees only",
+      "reporting": "IRS Notice 2025-69; W-2 breakout pending"
+    },
+    "tips": {
+      "cap_flat": 25000,
+      "phase_down_start": {"single": 150000, "mfj": 300000, "hoh": 150000, "mfs": 150000},
+      "eligible_base": "Cash tips of FLSA-tipped-occupation W-2 employees"
+    },
+    "car_loan_interest": {
+      "cap_flat": 10000,
+      "phase_down_start": {"single": 100000, "mfj": 200000, "hoh": 100000, "mfs": 100000}
+    },
+    "senior_deduction": {
+      "cap_per_person": 6000,
+      "phase_down_start": {"single": 75000, "mfj": 150000, "hoh": 75000, "mfs": 75000},
+      "eligibility": "Age 65+ (each spouse separately for MFJ)"
+    }
+  },
+  "other_obbba_provisions": {
+    "form_1099_threshold": {"old": 600, "new": 2000, "effective": "payments made in calendar 2026 (filed early 2027); inflation-indexed from 2027"}
+  },
+  "ag_reduction": {"2025": 0.90, "note": "Farm income deduction reduced from 100% pre-OBBBA"}
+}

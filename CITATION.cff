@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it and the underlying IRS/legislative sources."
+title: OBBBA Tax Data 2026-2027
+type: dataset
+authors:
+  - name: OBBBA Calculators
+    website: "https://obbbacalculators.com/"
+repository-code: "https://github.com/archorfight/obbba-tax-data-2026-2027"
+abstract: "Machine-readable federal tax data for the One Big Beautiful Bill Act (P.L. 119-21) era: official 2026 brackets, projected 2027 brackets, standard deductions, SALT cap ratchet and phase-down, and the four new above-the-line deductions (overtime premium, tips, car loan interest, senior deduction) with caps and phase-out rules."
+keywords:
+  - tax
+  - obbba
+  - federal-tax
+  - 2026-tax-brackets
+  - 2027-tax-brackets
+  - dataset
+license: ODbL-1.0
+version: 1.0.0
+date-released: "2026-12-01"
